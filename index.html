@@ -1,0 +1,145 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>初中数学中考复习</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">福建中考数学 · 两周冲刺</p>
+          <h1><span>初中数学知识点</span><span>练习站</span></h1>
+        </div>
+        <nav class="nav-tabs" aria-label="页面导航">
+          <button class="nav-tab active" data-view="knowledge">知识点</button>
+          <button class="nav-tab" data-view="plan">学习计划</button>
+          <button class="nav-tab" data-view="practice">练习</button>
+          <button class="nav-tab" data-view="progress">进度</button>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero-panel">
+          <div>
+            <p class="eyebrow">MVP v1</p>
+            <h2 class="hero-title">
+              <span>按文档拆知识点</span>
+              <span>按计划打卡</span>
+              <span>按考点刷题</span>
+            </h2>
+          </div>
+          <div class="hero-stats" aria-label="学习数据概览">
+            <div><strong id="statKnowledge">0</strong><span>知识点</span></div>
+            <div><strong id="statExercises">0</strong><span>练习题</span></div>
+            <div><strong id="statDays">0/14</strong><span>已打卡</span></div>
+          </div>
+        </section>
+
+        <section class="view active" id="knowledgeView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Knowledge Cards</p>
+              <h2>知识点学习</h2>
+            </div>
+            <div class="controls">
+              <input id="knowledgeSearch" type="search" placeholder="搜索知识点、章节、考法" />
+              <select id="gradeFilter" aria-label="年级筛选"></select>
+              <select id="frequencyFilter" aria-label="频率筛选">
+                <option value="all">全部频率</option>
+                <option value="★★★">★★★ 高频</option>
+                <option value="★★">★★ 常考</option>
+                <option value="★">★ 基础</option>
+              </select>
+            </div>
+          </div>
+          <div class="grade-rails" id="knowledgeGrid"></div>
+        </section>
+
+        <section class="view" id="knowledgeDetailView">
+          <div class="detail-toolbar">
+            <button class="soft-button" id="backToKnowledgeButton">返回知识点</button>
+          </div>
+          <div id="knowledgeDetail"></div>
+        </section>
+
+        <section class="view" id="planView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">14-Day Calendar</p>
+              <h2>学习计划打卡</h2>
+            </div>
+            <button class="soft-button" id="resetPlanButton">重置打卡</button>
+          </div>
+          <div class="progress-card">
+            <div>
+              <span>总进度</span>
+              <strong id="planProgressText">0%</strong>
+            </div>
+            <div class="progress-track"><span id="planProgressBar"></span></div>
+          </div>
+          <div class="calendar-grid" id="planGrid"></div>
+        </section>
+
+        <section class="view" id="practiceView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Practice</p>
+              <h2>对应练习</h2>
+            </div>
+            <div class="controls">
+              <input id="exerciseSearch" type="search" placeholder="搜索题目或知识点" />
+              <select id="exerciseGradeFilter" aria-label="练习年级筛选"></select>
+              <select id="exerciseDifficultyFilter" aria-label="练习难度筛选">
+                <option value="all">全部难度</option>
+                <option value="基础">基础</option>
+                <option value="巩固">巩固</option>
+                <option value="提升">提升</option>
+              </select>
+              <button class="soft-button" id="wrongOnlyButton">只看错题</button>
+            </div>
+          </div>
+          <div class="exercise-list" id="exerciseList"></div>
+        </section>
+
+        <section class="view" id="progressView">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Progress</p>
+              <h2>我的进度</h2>
+            </div>
+          </div>
+          <div class="dashboard-grid">
+            <article class="metric-card">
+              <span>已学习知识点</span>
+              <strong id="learnedMetric">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>已完成练习</span>
+              <strong id="doneExerciseMetric">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>错题收藏</span>
+              <strong id="wrongMetric">0</strong>
+            </article>
+            <article class="metric-card">
+              <span>连续打卡</span>
+              <strong id="streakMetric">0 天</strong>
+            </article>
+          </div>
+          <div class="insight-panel">
+            <h3>今日提示</h3>
+            <p id="dailyTip">先完成一个高频知识点，再做 3 道对应题。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./data/content.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
